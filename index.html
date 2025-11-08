@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roman's Website</title>
+  <style>
+    /* Basic styling */
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      color: white;
+      background: linear-gradient(270deg, #6a11cb, #2575fc);
+      background-size: 400% 400%;
+      animation: backgroundMove 12s ease infinite;
+      transition: all 0.5s ease-in-out;
+    }
+
+    @keyframes backgroundMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    header {
+      background: rgba(0, 0, 0, 0.4);
+      padding: 15px 20px;
+      text-align: center;
+      backdrop-filter: blur(8px);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 28px;
+      letter-spacing: 1px;
+    }
+
+    nav ul {
+      list-style: none;
+      padding: 0;
+      margin: 10px 0 0 0;
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav a:hover, nav a.active {
+      color: #ffcc00;
+    }
+
+    section {
+      display: none;
+      padding: 60px;
+      text-align: center;
+      min-height: 60vh;
+      animation: fadeIn 0.7s ease-in-out;
+    }
+
+    section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Floating button */
+    .floating-btn {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background: #ffcc00;
+      color: black;
+      border: none;
+      border-radius: 50px;
+      padding: 14px 22px;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+      transition: all 0.4s ease;
+      z-index: 100;
+    }
+
+    .floating-btn:hover {
+      background: #ffe166;
+      transform: scale(1.08);
+      box-shadow: 0 6px 25px rgba(0,0,0,0.5);
+    }
+
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Welcome to Roman's Website</h1>
+    <nav>
+      <ul>
+        <li><a href="#home" class="active" onclick="showSection('home')">Home</a></li>
+        <li><a href="#about" onclick="showSection('about')">About</a></li>
+        <li><a href="#contact" onclick="showSection('contact')">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Sections -->
+  <section id="home" class="active">
+    <h2>Hello, I’m Roman 👋</h2>
+    <p>Welcome to my official website! Explore more about me and my work.</p>
+  </section>
+
+  <section id="about">
+    <h2>About Me</h2>
+    <p>I’m passionate about creativity, leadership, and innovation. This website is a reflection of my ideas and achievements.</p>
+  </section>
+
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <p>You can reach me at <b>roman@example.com</b> or follow my social profiles.</p>
+  </section>
+
+  <!-- Floating Button (Stage Secretary Script) -->
+  <a href="https://drive.google.com/file/d/1Efz1ha26dGydi7IFX53M7eeoKuihk1pg/view?usp=drive_link" 
+     class="floating-btn" target="_blank">
+     📜 Stage Secretary Script
+  </a>
+
+  <script>
+    function showSection(id) {
+      document.querySelectorAll("section").forEach(sec => sec.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      document.querySelectorAll("nav a").forEach(a => a.classList.remove("active"));
+      document.querySelector(`nav a[href="#${id}"]`).classList.add("active");
+    }
+  </script>
+</body>
+</html>
